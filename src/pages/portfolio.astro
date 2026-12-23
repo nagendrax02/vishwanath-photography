@@ -1,0 +1,120 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import { albums, categories } from '../data/albums';
+---
+
+<Layout title="Photography Portfolio — Vishwanath Photography" description="Explore wedding, destination wedding, pre-wedding, engagement, aerial and event photography.">
+	<section class="portfolio-hero container" aria-labelledby="portfolio-title">
+		<p class="eyebrow">Selected work</p>
+		<div class="title-row">
+			<h1 id="portfolio-title" class="display">Stories,<br />frame by frame.</h1>
+			<p>Temporary portfolio imagery is shown until actual photographs are supplied. Every album will retain the same elegant viewing experience.</p>
+		</div>
+	</section>
+
+	<section class="portfolio-work container" aria-label="Photography albums">
+		<div class="filters" role="group" aria-label="Filter portfolio categories">
+			{categories.map((category, index) => (
+				<button type="button" class:list={['filter', { active: index === 0 }]} data-filter={category} aria-pressed={index === 0 ? 'true' : 'false'}>{category}</button>
+			))}
+		</div>
+
+		<div class="album-grid">
+			{albums.map((album, index) => (
+				<article class:list={['album-card', index % 3 === 0 ? 'album-wide' : '']} data-category={album.category}>
+					<button class="image-button" type="button" data-lightbox-src={album.cover.src} data-lightbox-alt={album.coverAlt} aria-label={`Open ${album.title} photograph fullscreen`}>
+						<Image src={album.cover} widths={[600, 900, 1400]} sizes="(max-width: 760px) 100vw, (max-width: 1100px) 50vw, 33vw" alt={album.coverAlt} loading={index < 3 ? 'eager' : 'lazy'} />
+						<span class="open-mark" aria-hidden="true">↗</span>
+					</button>
+					<div class="album-meta">
+						<div><p>{album.category}</p><h2><a href={`/portfolio/${album.slug}`}>{album.title}</a></h2></div>
+						<span>0{index + 1}</span>
+					</div>
+				</article>
+			))}
+		</div>
+	</section>
+
+	<dialog class="lightbox" aria-label="Fullscreen photograph">
+		<button class="lightbox-close" type="button" aria-label="Close fullscreen image">×</button>
+		<img src="" alt="" />
+	</dialog>
+</Layout>
+
+<script>
+	const filterButtons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+	const cards = document.querySelectorAll<HTMLElement>('[data-category]');
+
+	filterButtons.forEach((button) => {
+		button.addEventListener('click', () => {
+			filterButtons.forEach((item) => { item.classList.remove('active'); item.setAttribute('aria-pressed', 'false'); });
+			button.classList.add('active');
+			button.setAttribute('aria-pressed', 'true');
+			const category = button.dataset.filter;
+			cards.forEach((card) => {
+				card.hidden = category !== 'All' && card.dataset.category !== category;
+			});
+		});
+	});
+
+	const dialog = document.querySelector<HTMLDialogElement>('dialog.lightbox');
+	const dialogImage = dialog?.querySelector<HTMLImageElement>('img');
+	const closeButton = dialog?.querySelector<HTMLButtonElement>('.lightbox-close');
+
+	document.querySelectorAll<HTMLButtonElement>('[data-lightbox-src]').forEach((button) => {
+		button.addEventListener('click', () => {
+			if (!dialog || !dialogImage) return;
+			dialogImage.src = button.dataset.lightboxSrc ?? '';
+			dialogImage.alt = button.dataset.lightboxAlt ?? '';
+			dialog.showModal();
+		});
+	});
+
+	closeButton?.addEventListener('click', () => dialog?.close());
+	dialog?.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
+</script>
+
+<style>
+	.portfolio-hero { padding-top:170px; padding-bottom:74px; }
+	.title-row { display:grid; grid-template-columns:2fr 1fr; gap:70px; align-items:end; }
+	.portfolio-hero h1 { font-size:clamp(5rem,9vw,9.5rem); }
+	.title-row > p { max-width:390px; margin:0 0 12px; color:#65635e; line-height:1.8; }
+	.portfolio-work { padding-bottom:150px; }
+	.filters { display:flex; flex-wrap:wrap; gap:8px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:18px 0; margin-bottom:40px; }
+	.filter { border:0; border-radius:999px; background:transparent; padding:11px 16px; color:#65635e; font-size:.68rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; cursor:pointer; }
+	.filter.active { background:var(--ink); color:white; }
+	.album-grid { display:grid; grid-template-columns:repeat(12,1fr); gap:64px 24px; }
+	.album-card { grid-column:span 4; min-width:0; }
+	.album-card:nth-child(1), .album-card:nth-child(5) { grid-column:span 7; }
+	.album-card:nth-child(2), .album-card:nth-child(6) { grid-column:span 5; }
+	.image-button { position:relative; width:100%; padding:0; border:0; overflow:hidden; background:#ddd8cd; cursor:zoom-in; }
+	.image-button :global(img) { width:100%; aspect-ratio:4/5; object-fit:cover; transition:transform 700ms cubic-bezier(.2,.7,.2,1); }
+	.album-card:nth-child(2n) .image-button :global(img), .album-card:nth-child(5) .image-button :global(img) { aspect-ratio:5/4; }
+	.image-button:hover :global(img) { transform:scale(1.018); }
+	.open-mark { position:absolute; right:18px; top:18px; width:44px; height:44px; display:grid; place-items:center; border-radius:50%; background:rgba(244,241,234,.92); color:var(--ink); opacity:0; transform:translateY(6px); transition:180ms ease; }
+	.image-button:hover .open-mark, .image-button:focus-visible .open-mark { opacity:1; transform:none; }
+	.album-meta { display:flex; justify-content:space-between; align-items:end; margin-top:16px; }
+	.album-meta p { margin:0 0 7px; color:#77736b; font-size:.62rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
+	.album-meta h2 { margin:0; font-family:var(--font-serif); font-size:clamp(1.8rem,2.5vw,2.6rem); font-weight:500; }
+	.album-meta h2 a { text-decoration:none; }
+	.album-meta > span { color:#77736b; font-size:.66rem; }
+	.album-card[hidden] { display:none; }
+	.lightbox { width:100vw; max-width:none; height:100vh; max-height:none; margin:0; padding:0; border:0; background:rgba(18,18,16,.96); }
+	.lightbox::backdrop { background:rgba(18,18,16,.96); }
+	.lightbox img { width:100%; height:100%; object-fit:contain; }
+	.lightbox-close { position:fixed; z-index:2; right:24px; top:24px; width:48px; height:48px; border:1px solid rgba(255,255,255,.5); border-radius:50%; background:transparent; color:white; font-size:2rem; line-height:1; cursor:pointer; }
+
+	@media (max-width:760px) {
+		.portfolio-hero { padding-top:112px; padding-bottom:48px; }
+		.title-row { grid-template-columns:1fr; gap:24px; }
+		.portfolio-hero h1 { font-size:4.8rem; }
+		.portfolio-work { padding-bottom:90px; }
+		.filters { flex-wrap:nowrap; overflow-x:auto; margin-right:-18px; padding-right:18px; }
+		.filter { flex:0 0 auto; }
+		.album-grid { grid-template-columns:1fr; gap:42px; }
+		.album-card, .album-card:nth-child(1), .album-card:nth-child(2), .album-card:nth-child(5), .album-card:nth-child(6) { grid-column:1; }
+		.image-button :global(img), .album-card:nth-child(2n) .image-button :global(img), .album-card:nth-child(5) .image-button :global(img) { aspect-ratio:4/5; }
+		.open-mark { opacity:1; transform:none; }
+	}
+</style>

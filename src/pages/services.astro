@@ -1,0 +1,32 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import { services } from '../data/services';
+import { getWhatsAppUrl } from '../utils/contact';
+const servicesWhatsApp = getWhatsAppUrl('Hello Vishwanath Photography, I would like to enquire about a photography or videography service.');
+---
+
+<Layout title="Photography & Videography Services — Vishwanath Photography" description="Explore wedding, destination wedding, pre-wedding, engagement, drone and cinematic photography services.">
+	<section class="services-hero container">
+		<p class="eyebrow">Our services</p>
+		<div class="hero-grid"><h1 class="display">Every celebration,<br />seen thoughtfully.</h1><p>From one quiet portrait to an entire destination wedding, every commission begins with listening and ends with a considered visual record.</p></div>
+	</section>
+	<section class="service-list container" aria-label="Photography and videography services">
+		{services.map((service, index) => (
+			<a class="service-row" href={service.slug === 'triyuginarayan-weddings' ? '/triyuginarayan-weddings' : `/services/${service.slug}`}>
+				<span class="number">0{index + 1}</span>
+				<div class="row-image"><Image src={service.hero} widths={[500,800]} sizes="(max-width:760px) 42vw, 20vw" alt={service.heroAlt} loading={index < 2 ? 'eager' : 'lazy'} /></div>
+				<div class="row-copy"><h2>{service.name}</h2><p>{service.description}</p></div>
+				<span class="arrow" aria-hidden="true">↗</span>
+			</a>
+		))}
+	</section>
+	<section class="services-booking"><div class="container"><p class="eyebrow">Begin a conversation</p><h2 class="display">Tell us what<br />you are planning.</h2><a class="button" href={servicesWhatsApp} target={servicesWhatsApp.startsWith('http') ? '_blank' : undefined} rel={servicesWhatsApp.startsWith('http') ? 'noopener noreferrer' : undefined}>Make an enquiry</a></div></section>
+</Layout>
+
+<style>
+	.services-hero{padding-top:170px;padding-bottom:90px}.hero-grid{display:grid;grid-template-columns:2fr 1fr;gap:70px;align-items:end}.services-hero h1{font-size:clamp(5rem,8.5vw,9rem)}.hero-grid p{max-width:390px;margin:0 0 12px;color:#65635e;line-height:1.8}
+	.service-list{padding-bottom:140px}.service-row{display:grid;grid-template-columns:44px 220px 1fr 44px;gap:28px;align-items:center;border-top:1px solid var(--line);padding:24px 0;text-decoration:none}.service-row:last-child{border-bottom:1px solid var(--line)}.number{font-size:.68rem;color:#77736b}.row-image{overflow:hidden}.row-image :global(img){width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .5s ease}.service-row:hover .row-image :global(img){transform:scale(1.025)}.row-copy h2{margin:0 0 10px;font-family:var(--font-serif);font-size:clamp(2.2rem,3.5vw,3.8rem);font-weight:500}.row-copy p{max-width:560px;margin:0;color:#65635e;line-height:1.7}.arrow{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;transition:.18s ease}.service-row:hover .arrow{background:var(--ink);color:white}
+	.services-booking{background:#c5bcae}.services-booking .container{min-height:430px;display:grid;grid-template-columns:1fr 2fr auto;gap:40px;align-items:center}.services-booking h2{font-size:clamp(3.8rem,6vw,6.5rem)}.button{min-height:52px;display:inline-flex;align-items:center;padding:0 24px;border:1px solid var(--ink);background:var(--ink);color:white;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-decoration:none;text-transform:uppercase}
+	@media(max-width:760px){.services-hero{padding-top:112px;padding-bottom:52px}.hero-grid{grid-template-columns:1fr;gap:24px}.services-hero h1{font-size:4.5rem}.service-list{padding-bottom:90px}.service-row{grid-template-columns:32px 110px 1fr 32px;gap:12px}.row-copy h2{font-size:1.7rem}.row-copy p{display:none}.arrow{width:32px;height:32px}.services-booking .container{min-height:440px;grid-template-columns:1fr;gap:24px;align-content:center}.services-booking h2{font-size:4rem}.button{width:fit-content}}
+</style>

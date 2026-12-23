@@ -1,46 +1,34 @@
-# Astro Starter Kit: Basics
+# Vishwanath Photography
+
+Premium photography and cinematic storytelling website built with Astro, Tailwind CSS and Astro Assets.
+
+## Development
 
 ```sh
-pnpm create astro@latest -- --template basics
+pnpm install
+pnpm dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+The local development server runs at `http://localhost:4321`.
 
-## 🚀 Project Structure
+## Production
 
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
+```sh
+pnpm build
+pnpm preview
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+## Project structure
 
-## 🧞 Commands
+- `src/pages` — file-based routes
+- `src/layouts` — shared document layout
+- `src/components/layout` — header and footer
+- `src/styles/global.css` — design tokens and global styles
+- `src/config/site.ts` — central business metadata
+- `src/assets/images` — locally sourced image assets
 
-All commands are run from the root of the project, from a terminal:
+## Content assets
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`             | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
+The current photographs are temporary Unsplash placeholders used to establish the visual system. They must be replaced before launch and should not be presented as Vishwanath Photography's actual work.
 
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Business contact details, social links and canonical URL remain centralized in `src/config/site.ts` until verified information is available.

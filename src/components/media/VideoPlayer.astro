@@ -1,0 +1,81 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import type { VideoProvider } from '../../data/films';
+
+interface Props {
+	title: string;
+	thumbnail: ImageMetadata;
+	thumbnailAlt: string;
+	provider?: VideoProvider;
+	source?: string;
+	caption?: string;
+}
+
+const { title, thumbnail, thumbnailAlt, provider = 'native', source, caption } = Astro.props;
+---
+
+<article class="video-player" data-video-player data-provider={provider} data-source={source ?? ''}>
+	<div class="video-stage">
+		<Image class="video-thumbnail" src={thumbnail} widths={[700,1100,1600]} sizes="(max-width:760px) 100vw, 66vw" alt={thumbnailAlt} loading="lazy" />
+		<button class="play-button" type="button" aria-label={`Play ${title}`} data-play>
+			<span aria-hidden="true">▶</span>
+		</button>
+		<div class="video-status" role="status" aria-live="polite" hidden>
+			<p>Video media is ready to connect.</p>
+			<span>Placeholder preview</span>
+		</div>
+		<video class="video-element" controls playsinline hidden aria-label={title}></video>
+		<div class="video-embed" hidden></div>
+	</div>
+	<div class="video-caption"><p>{caption}</p><h2>{title}</h2></div>
+</article>
+
+<script>
+	document.querySelectorAll<HTMLElement>('[data-video-player]').forEach((player) => {
+		const button = player.querySelector<HTMLButtonElement>('[data-play]');
+		const thumbnail = player.querySelector<HTMLElement>('.video-thumbnail');
+		const status = player.querySelector<HTMLElement>('.video-status');
+		const video = player.querySelector<HTMLVideoElement>('.video-element');
+		const embed = player.querySelector<HTMLElement>('.video-embed');
+
+		button?.addEventListener('click', () => {
+			const source = player.dataset.source;
+			const provider = player.dataset.provider;
+			button.hidden = true;
+			if (thumbnail) thumbnail.hidden = true;
+
+			if (!source) {
+				if (status) status.hidden = false;
+				return;
+			}
+
+			if (provider === 'youtube') {
+				if (embed) {
+					embed.hidden = false;
+					embed.innerHTML = `<iframe title="Video player" src="${source}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+				}
+				return;
+			}
+
+			if (provider === 'cloudflare-stream') {
+				if (embed) {
+					embed.hidden = false;
+					embed.innerHTML = `<iframe title="Video player" src="${source}" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+				}
+				return;
+			}
+
+			if (video) {
+				video.hidden = false;
+				video.src = source;
+				video.play().catch(() => undefined);
+			}
+		});
+	});
+</script>
+
+<style>
+	.video-player{min-width:0}.video-stage{position:relative;height:560px;overflow:hidden;background:#292925;color:white}.video-thumbnail{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.play-button{position:absolute;inset:0;margin:auto;width:76px;height:76px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.8);border-radius:50%;background:rgba(20,20,18,.18);color:white;backdrop-filter:blur(4px);cursor:pointer}.play-button span{font-size:.85rem}.video-status{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:rgba(29,29,27,.72)}.video-status[hidden]{display:none}.video-status p{font-family:var(--font-serif);font-size:2.2rem;margin:0 0 10px}.video-status span{font-size:.62rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.video-element,.video-embed,.video-embed :global(iframe){position:absolute;inset:0;width:100%;height:100%;border:0}.video-embed[hidden],.video-element[hidden]{display:none}.video-caption{display:grid;grid-template-columns:1fr 2fr;gap:20px;align-items:end;padding-top:16px}.video-caption p{margin:0;color:#77736b;font-size:.62rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.video-caption h2{margin:0;font-family:var(--font-serif);font-size:2.4rem;font-weight:500}
+	@media(max-width:760px){.video-stage{height:430px}.video-caption{grid-template-columns:1fr}.video-caption h2{font-size:2rem}}
+</style>

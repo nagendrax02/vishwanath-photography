@@ -1,0 +1,47 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import { services } from '../data/services';
+import { getWhatsAppUrl } from '../utils/contact';
+const service = services.find((item) => item.slug === 'triyuginarayan-weddings')!;
+const triyuginarayanWhatsApp = getWhatsAppUrl('Hello Vishwanath Photography, I would like to enquire about a Triyuginarayan wedding photography package.');
+const faqSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'FAQPage',
+	mainEntity: [
+		{ '@type': 'Question', name: 'Do you photograph weddings at Triyuginarayan Temple?', acceptedAnswer: { '@type': 'Answer', text: 'Vishwanath Photography provides photography and cinematic coverage for weddings and destination ceremonies at Triyuginarayan Temple.' } },
+		{ '@type': 'Question', name: 'Do you serve photographers for weddings in Guptkashi?', acceptedAnswer: { '@type': 'Answer', text: 'The service area includes Guptkashi and nearby locations for wedding photography, pre-wedding shoots and destination wedding coverage.' } },
+		{ '@type': 'Question', name: 'How do I enquire about destination wedding photography?', acceptedAnswer: { '@type': 'Answer', text: 'Enquiries can be sent directly through WhatsApp or by calling the configured business contact number.' } },
+	],
+};
+---
+
+<Layout title="Triyuginarayan & Guptkashi Wedding Photographer | Vishwanath Photography" description="Professional destination wedding photography at Triyuginarayan Temple and Guptkashi. Photography for temple ceremonies, Himalayan weddings and celebration stories.">
+	<section class="destination-hero">
+		<Image src={service.hero} widths={[800,1400,2200]} sizes="100vw" alt={service.heroAlt} loading="eager" fetchpriority="high" />
+		<div class="shade"></div>
+		<div class="hero-copy container"><p class="eyebrow">Triyuginarayan · Guptkashi · Uttarakhand</p><h1 class="display">Triyuginarayan &amp;<br />Guptkashi Photographer.</h1><p>Destination wedding photography for sacred ceremonies at Triyuginarayan Temple and celebrations across Guptkashi.</p><a class="button-light" href={triyuginarayanWhatsApp} target={triyuginarayanWhatsApp.startsWith('http') ? '_blank' : undefined} rel={triyuginarayanWhatsApp.startsWith('http') ? 'noopener noreferrer' : undefined}>Plan your wedding</a></div>
+	</section>
+	<section class="destination-intro container"><p class="eyebrow">Sacred setting, personal story</p><div><h2 class="display">A ceremony shaped<br />by place and ritual.</h2><p>{service.description}</p></div></section>
+	<section class="destination-gallery container">{service.gallery.map((item,index)=><figure class:list={[index===0?'wide':'']}><Image src={item.image} widths={[600,1000,1600]} sizes="(max-width:760px) 100vw, 50vw" alt={item.alt} loading={index<2?'eager':'lazy'} /></figure>)}</section>
+	<section class="destination-details"><div class="container"><p class="eyebrow">The experience</p><h2 class="display">Presence without intrusion.</h2><p>{service.approach}</p><a class="button-dark" href={triyuginarayanWhatsApp} target={triyuginarayanWhatsApp.startsWith('http') ? '_blank' : undefined} rel={triyuginarayanWhatsApp.startsWith('http') ? 'noopener noreferrer' : undefined}>Enquire for Triyuginarayan</a></div></section>
+	<section class="destination-faq container" aria-labelledby="destination-faq-title">
+		<p class="eyebrow">Planning information</p>
+		<h2 id="destination-faq-title" class="display">Destination wedding FAQs</h2>
+		<div class="faq-list">
+			<article><h3>Do you photograph weddings at Triyuginarayan Temple?</h3><p>We provide photography and cinematic coverage for weddings and destination ceremonies at Triyuginarayan Temple.</p></article>
+			<article><h3>Do you cover weddings in Guptkashi?</h3><p>Our destination wedding service area includes Guptkashi and nearby locations across Uttarakhand.</p></article>
+			<article><h3>How do I enquire about a destination wedding?</h3><p>Send a direct WhatsApp enquiry or call the business using the contact options on this page.</p></article>
+		</div>
+		<script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+	</section>
+</Layout>
+
+<style>
+	.destination-hero{position:relative;height:min(820px,86vh);min-height:620px;color:white}.destination-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,18,16,.68),rgba(18,18,16,.08)),linear-gradient(0deg,rgba(18,18,16,.48),transparent)}.hero-copy{position:absolute;z-index:2;left:50%;bottom:72px;transform:translateX(-50%)}.hero-copy h1{font-size:clamp(4.8rem,8vw,8.2rem)}.hero-copy>p:not(.eyebrow){margin:24px 0 32px;font-family:var(--font-serif);font-size:1.35rem}.button-light{min-height:52px;display:inline-flex;align-items:center;padding:0 24px;background:white;color:var(--ink);font-size:.72rem;font-weight:800;letter-spacing:.12em;text-decoration:none;text-transform:uppercase}
+	.destination-intro{display:grid;grid-template-columns:1fr 2fr;gap:40px;padding-top:120px;padding-bottom:120px}.destination-intro>div{display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:end}.destination-intro h2{font-size:clamp(3.8rem,6vw,6.5rem)}.destination-intro>div>p{margin:0 0 8px;color:#65635e;line-height:1.85}
+	.destination-gallery{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding-bottom:140px}.destination-gallery figure{margin:0}.destination-gallery figure.wide{grid-column:1/-1}.destination-gallery :global(img){width:100%;aspect-ratio:4/5;object-fit:cover}.destination-gallery figure.wide :global(img){aspect-ratio:16/9}
+	.destination-details{background:#c5bcae}.destination-details .container{min-height:440px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}.destination-details h2{font-size:clamp(4rem,7vw,7rem)}.destination-details p:not(.eyebrow){max-width:620px;margin:28px 0 32px;color:#4f4d48;line-height:1.8}.button-dark{min-height:52px;display:inline-flex;align-items:center;padding:0 24px;border:1px solid var(--ink);background:var(--ink);color:white;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-decoration:none;text-transform:uppercase}
+	.destination-faq{padding:80px 0 120px}.destination-faq h2{font-size:clamp(3.8rem,6vw,6.5rem)}.faq-list{margin-top:32px}.faq-list article{margin-bottom:32px}.faq-list h3{font-size:1.5rem;margin:0 0 8px;color:#333}.faq-list p{margin:0;color:#65635e;line-height:1.85}
+	@media(max-width:760px){.destination-hero{height:680px;min-height:680px}.hero-copy{bottom:48px}.hero-copy h1{font-size:4.2rem}.destination-intro{grid-template-columns:1fr;padding-top:84px;padding-bottom:84px}.destination-intro>div{grid-template-columns:1fr;gap:24px}.destination-intro h2{font-size:4rem}.destination-gallery{grid-template-columns:1fr;padding-bottom:90px}.destination-gallery figure.wide{grid-column:1}.destination-gallery figure.wide :global(img){aspect-ratio:4/5}.destination-details h2{font-size:4rem}}
+</style>

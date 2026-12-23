@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import VideoPlayer from '../components/media/VideoPlayer.astro';
+import { films } from '../data/films';
+import { getWhatsAppUrl } from '../utils/contact';
+const categories = ['All', 'Wedding Films', 'Pre-Wedding', 'Drone Footage', 'Event Films'];
+const filmsWhatsApp = getWhatsAppUrl('Hello Vishwanath Photography, I would like to enquire about wedding films or cinematography.');
+---
+
+<Layout title="Wedding Films & Cinematography — Vishwanath Photography" description="Explore wedding films, pre-wedding videos, drone footage and event cinematography.">
+	<section class="films-hero container"><p class="eyebrow">Films & cinematography</p><div class="hero-grid"><h1 class="display">Motion with<br />an emotional rhythm.</h1><p>Films that preserve the voices, movement and atmosphere of a day—created to feel intimate, cinematic and deeply personal.</p></div></section>
+	<section class="films-list container">
+		<div class="filters" role="group" aria-label="Filter films">{categories.map((category,index)=><button type="button" class:list={['filter',{active:index===0}]} data-filter={category} aria-pressed={index===0?'true':'false'}>{category}</button>)}</div>
+		<div class="film-grid">{films.map((film)=><div class="film-item" data-category={film.category}><VideoPlayer title={film.title} thumbnail={film.thumbnail} thumbnailAlt={film.thumbnailAlt} provider={film.provider} source={film.source} caption={film.caption} /></div>)}</div>
+	</section>
+	<section class="films-cta"><div class="container"><p class="eyebrow">Make the day move</p><h2 class="display">A film should feel<br />like a memory.</h2><a class="button" href={filmsWhatsApp} target={filmsWhatsApp.startsWith('http') ? '_blank' : undefined} rel={filmsWhatsApp.startsWith('http') ? 'noopener noreferrer' : undefined}>Enquire about films</a></div></section>
+</Layout>
+
+<script>
+	const buttons=document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+	const items=document.querySelectorAll<HTMLElement>('[data-category]');
+	buttons.forEach((button)=>button.addEventListener('click',()=>{
+		buttons.forEach((item)=>{item.classList.remove('active');item.setAttribute('aria-pressed','false')});
+		button.classList.add('active');button.setAttribute('aria-pressed','true');
+		const category=button.dataset.filter;
+		items.forEach((item)=>{item.hidden=category!== 'All'&&item.dataset.category!==category});
+	}));
+</script>
+
+<style>
+	.films-hero{padding-top:170px;padding-bottom:90px}.hero-grid{display:grid;grid-template-columns:2fr 1fr;gap:70px;align-items:end}.films-hero h1{font-size:clamp(5rem,8.5vw,9rem)}.hero-grid p{max-width:390px;margin:0 0 12px;color:#65635e;line-height:1.8}.films-list{padding-bottom:140px}.filters{display:flex;flex-wrap:wrap;gap:8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0;margin-bottom:40px}.filter{border:0;border-radius:999px;background:transparent;padding:11px 16px;color:#65635e;font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}.filter.active{background:var(--ink);color:white}.film-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px 24px}.film-item[hidden]{display:none}.films-cta{background:#c5bcae}.films-cta .container{min-height:430px;display:grid;grid-template-columns:1fr 2fr auto;gap:40px;align-items:center}.films-cta h2{font-size:clamp(3.8rem,6vw,6.5rem)}.button{min-height:52px;display:inline-flex;align-items:center;padding:0 24px;border:1px solid var(--ink);background:var(--ink);color:white;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-decoration:none;text-transform:uppercase}
+	@media(max-width:760px){.films-hero{padding-top:112px;padding-bottom:52px}.hero-grid{grid-template-columns:1fr;gap:24px}.films-hero h1{font-size:4.5rem}.films-list{padding-bottom:90px}.filters{flex-wrap:nowrap;overflow-x:auto;margin-right:-18px;padding-right:18px}.filter{flex:0 0 auto}.film-grid{grid-template-columns:1fr;gap:48px}.films-cta .container{min-height:440px;grid-template-columns:1fr;gap:24px;align-content:center}.films-cta h2{font-size:4rem}.button{width:fit-content}}
+</style>
