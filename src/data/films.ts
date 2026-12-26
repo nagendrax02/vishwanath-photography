@@ -1,8 +1,9 @@
 import type { ImageMetadata } from 'astro';
-import event from '../assets/images/event.jpg';
-import hero from '../assets/images/hero-wedding.jpg';
-import destination from '../assets/images/destination.jpg';
-import drone from '../assets/images/drone.jpg';
+import triyugiWide from '../assets/images/actual-triyugi-wide.jpg';
+import destinationMountains from '../assets/images/actual-destination-mountains.jpg';
+import destinationCouple from '../assets/images/actual-destination-couple.jpg';
+import weddingPortrait from '../assets/images/actual-wedding-portrait.jpg';
+import preWeddingOne from '../assets/images/prewedding-1.JPG';
 
 export type FilmCategory = 'Wedding Films' | 'Pre-Wedding' | 'Drone Footage' | 'Event Films';
 export type VideoProvider = 'native' | 'youtube' | 'cloudflare-stream';
@@ -19,8 +20,8 @@ export interface Film {
 }
 
 export const films: Film[] = [
-	{slug:'vows-and-laughter', title:'Vows & Laughter', category:'Wedding Films', thumbnail:hero, thumbnailAlt:'Temporary wedding film thumbnail', provider:'native', caption:'A cinematic wedding story'},
-	{slug:'before-the-ceremony', title:'Before the Ceremony', category:'Pre-Wedding', thumbnail:destination, thumbnailAlt:'Temporary pre-wedding film thumbnail', provider:'native', caption:'A pre-wedding portrait film'},
-	{slug:'above-the-valley', title:'Above the Valley', category:'Drone Footage', thumbnail:drone, thumbnailAlt:'Temporary aerial film thumbnail', provider:'cloudflare-stream', caption:'An aerial destination film'},
-	{slug:'night-in-motion', title:'Night in Motion', category:'Event Films', thumbnail:event, thumbnailAlt:'Temporary event film thumbnail', provider:'native', caption:'An event and celebration film'}
+	{slug:'vows-and-laughter', title:'Vows & Laughter', category:'Wedding Films', thumbnail:weddingPortrait, thumbnailAlt:'Wedding couple sharing a moment', provider:'native', caption:'A cinematic wedding story'},
+	{slug:'before-the-ceremony', title:'Before the Ceremony', category:'Pre-Wedding', thumbnail:preWeddingOne, thumbnailAlt:'Wedding couple in a pre-wedding photoshoot', provider:'native', caption:'A pre-wedding portrait film'},
+	{slug:'above-the-valley', title:'Above the Valley', category:'Drone Footage', thumbnail:destinationCouple, thumbnailAlt:'Destination wedding couple in the mountains', provider:'cloudflare-stream', caption:'An aerial destination film'},
+	{slug:'night-in-motion', title:'Night in Motion', category:'Event Films', thumbnail:triyugiWide, thumbnailAlt:'Wedding couple dancing together outdoors', provider:'native', caption:'An event and celebration film'}
 ];

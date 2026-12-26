@@ -1,20 +1,24 @@
 ---
 import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
-import heroImage from '../assets/images/hero-wedding.jpg';
-import weddingImage from '../assets/images/wedding.jpg';
-import preWeddingImage from '../assets/images/pre-wedding.jpg';
-import destinationImage from '../assets/images/destination.jpg';
-import droneImage from '../assets/images/drone.jpg';
-import eventImage from '../assets/images/event.jpg';
+import heroImage from '../assets/images/actual-triyugi-wide.jpg';
+import weddingImage from '../assets/images/actual-wedding-portrait.jpg';
+import weddingBrideImage from '../assets/images/actual-wedding-bride.jpg';
+import destinationImage from '../assets/images/actual-destination-couple.jpg';
+import destinationLandscapeImage from '../assets/images/actual-destination-mountains.jpg';
+import triyugiImage from '../assets/images/actual-triyugi-couple.jpg';
+import preWeddingImage from '../assets/images/prewedding-1.JPG';
+import preWeddingImageTwo from '../assets/images/prewedding-2.JPG';
 import { getWhatsAppUrl, getPhoneUrl } from '../utils/contact';
 import { siteConfig } from '../config/site';
 
 const portfolio = [
-	{ image: weddingImage, alt: 'Temporary editorial wedding photography placeholder', className: 'portrait' },
-	{ image: destinationImage, alt: 'Temporary destination celebration photography placeholder', className: 'landscape' },
-	{ image: preWeddingImage, alt: 'Temporary couple portrait photography placeholder', className: 'portrait' },
-	{ image: droneImage, alt: 'Temporary aerial photography placeholder', className: 'landscape' },
+	{ image: weddingBrideImage, alt: 'Bride looking down with traditional jewellery', className: 'portrait' },
+	{ image: destinationLandscapeImage, alt: 'Wedding couple celebrating together in the Himalayan mountains', className: 'landscape' },
+	{ image: weddingImage, alt: 'Wedding couple sharing an intimate moment', className: 'portrait' },
+	{ image: triyugiImage, alt: 'Wedding couple at a traditional temple wedding', className: 'full-landscape' },
+	{ image: preWeddingImage, alt: 'Couple posing together in a pre-wedding photoshoot', className: 'portrait' },
+	{ image: preWeddingImageTwo, alt: 'Couple embracing in a scenic outdoor location', className: 'landscape' },
 ];
 
 const generalWhatsApp = getWhatsAppUrl();
@@ -24,7 +28,7 @@ const phoneUrl = getPhoneUrl();
 
 <Layout title="Vishwanath Photography | Wedding, Destination &amp; Triyuginarayan Photographer" description="Vishwanath Photography offers wedding, destination wedding, pre-wedding and cinematic photography in Triyuginarayan, Guptkashi and Uttarakhand.">
 	<section class="hero" aria-labelledby="hero-title">
-		<Image class="hero-image" src={heroImage} widths={[720, 1200, 1800, 2400]} sizes="100vw" alt="Temporary wedding photography placeholder" loading="eager" fetchpriority="high" />
+		<Image class="hero-image" src={heroImage} widths={[720, 1200, 1800, 2400]} sizes="100vw" alt="Wedding couple dancing together against the Himalayan landscape" loading="eager" fetchpriority="high" />
 		<div class="hero-shade"></div>
 		<div class="hero-content container">
 			<p class="hero-kicker">Photography · Films · Stories</p>
@@ -55,15 +59,15 @@ const phoneUrl = getPhoneUrl();
 		</div>
 		<div class="service-grid">
 			<a class="service-card service-card-tall" href="/services/wedding">
-				<Image src={weddingImage} widths={[600, 900, 1200]} sizes="(max-width: 760px) 100vw, 50vw" alt="Temporary wedding photography sample" />
+				<Image src={weddingImage} widths={[600, 900, 1200]} sizes="(max-width: 760px) 100vw, 50vw" alt="Wedding couple sharing an intimate moment" />
 				<div><span>01</span><h3>Wedding<br />Photography</h3><p>Explore service ↗</p></div>
 			</a>
 			<a class="service-card" href="/services/destination-wedding">
-				<Image src={destinationImage} widths={[600, 900, 1200]} sizes="(max-width: 760px) 100vw, 50vw" alt="Temporary destination wedding sample" />
+				<Image src={destinationImage} widths={[600, 900, 1200]} sizes="(max-width: 760px) 100vw, 50vw" alt="Wedding couple celebrating in the Himalayan landscape" />
 				<div><span>02</span><h3>Destination<br />Weddings</h3><p>Explore service ↗</p></div>
 			</a>
 			<a class="service-card" href="/services/pre-wedding">
-				<Image src={preWeddingImage} widths={[600, 900, 1200]} sizes="(max-width: 760px) 100vw, 50vw" alt="Temporary pre-wedding photography sample" />
+				<Image src={preWeddingImage} widths={[600, 900, 1200]} sizes="(max-width: 760px) 100vw, 50vw" alt="Couple photographed during a pre-wedding shoot" />
 				<div><span>03</span><h3>Pre-Wedding<br />Stories</h3><p>Explore service ↗</p></div>
 			</a>
 		</div>
@@ -87,7 +91,7 @@ const phoneUrl = getPhoneUrl();
 	</section>
 
 	<section class="destination" aria-labelledby="destination-title">
-		<Image src={destinationImage} widths={[800, 1400, 2000]} sizes="100vw" alt="Temporary mountain destination wedding placeholder" loading="lazy" />
+		<Image src={destinationLandscapeImage} widths={[800, 1400, 2000]} sizes="100vw" alt="Wedding couple in a Himalayan mountain setting" loading="lazy" />
 		<div class="destination-overlay"></div>
 		<div class="destination-content container">
 			<p class="eyebrow">Sacred beginnings</p>
@@ -105,7 +109,7 @@ const phoneUrl = getPhoneUrl();
 			<a class="text-link" href="/films">Discover our films</a>
 		</div>
 		<a class="film-card" href="/films" aria-label="View wedding films">
-			<Image src={eventImage} widths={[700, 1100, 1600]} sizes="(max-width: 760px) 100vw, 55vw" alt="Temporary cinematic film thumbnail" loading="lazy" />
+			<Image src={triyugiImage} widths={[700, 1100, 1600]} sizes="(max-width: 760px) 100vw, 55vw" alt="Wedding couple celebrating at a temple wedding" loading="lazy" />
 			<span class="play" aria-hidden="true">▶</span>
 			<div class="film-caption"><span>Wedding film</span><span>View 01</span></div>
 		</a>
@@ -168,6 +172,7 @@ const phoneUrl = getPhoneUrl();
 	.portfolio-grid img { width:100%; height:100%; object-fit:cover; }
 	.portfolio-grid .portrait img { aspect-ratio:4/5; }
 	.portfolio-grid .landscape img { aspect-ratio:5/4; }
+	.portfolio-grid .full-landscape img { width:100%; height:auto; aspect-ratio:auto; object-fit:contain; }
 	.portfolio-grid figcaption { display:flex; justify-content:space-between; padding-top:14px; font-size:.62rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
 
 	.destination { position:relative; height:720px; overflow:hidden; color:white; }

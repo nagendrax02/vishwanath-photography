@@ -1,10 +1,14 @@
 import type { ImageMetadata } from 'astro';
-import wedding from '../assets/images/wedding.jpg';
-import preWedding from '../assets/images/pre-wedding.jpg';
-import destination from '../assets/images/destination.jpg';
-import drone from '../assets/images/drone.jpg';
-import event from '../assets/images/event.jpg';
-import hero from '../assets/images/hero-wedding.jpg';
+import weddingPortrait from '../assets/images/actual-wedding-portrait.jpg';
+import weddingBride from '../assets/images/actual-wedding-bride.jpg';
+import destinationCouple from '../assets/images/actual-destination-couple.jpg';
+import destinationMountains from '../assets/images/actual-destination-mountains.jpg';
+import triyugiCouple from '../assets/images/actual-triyugi-couple.jpg';
+import triyugiPortrait from '../assets/images/actual-triyugi-portrait.jpg';
+import triyugiWide from '../assets/images/actual-triyugi-wide.jpg';
+import engagementBride from '../assets/images/actual-engagement-bride.jpg';
+import preWeddingOne from '../assets/images/prewedding-1.JPG';
+import preWeddingTwo from '../assets/images/prewedding-2.JPG';
 
 export const categories = ['All', 'Weddings', 'Destination Weddings', 'Pre-Wedding', 'Engagements', 'Drone Shoots', 'Events'] as const;
 export type AlbumCategory = Exclude<(typeof categories)[number], 'All'>;
@@ -22,33 +26,33 @@ export interface Album {
 
 export const albums: Album[] = [
 	{
-		slug: 'timeless-vows', title: 'Timeless Vows', category: 'Weddings', location: 'A celebration in the hills', cover: wedding, coverAlt: 'Temporary wedding ceremony placeholder',
+		slug: 'timeless-vows', title: 'Timeless Vows', category: 'Weddings', location: 'Wedding celebration', cover: weddingBride, coverAlt: 'Bride wearing traditional jewellery',
 		description: 'An intimate visual story shaped around ceremony, connection and the quiet moments that make a celebration entirely its own.',
-		gallery: [{image:wedding,alt:'Temporary wedding photography placeholder'}, {image:hero,alt:'Temporary reception photography placeholder'}, {image:preWedding,alt:'Temporary couple portrait placeholder'}]
+		gallery: [{ image:weddingBride, alt:'Bride looking down with traditional jewellery' }, { image:weddingPortrait, alt:'Wedding couple sharing an intimate moment' }, { image:triyugiCouple, alt:'Wedding couple at a traditional ceremony' }]
 	},
 	{
-		slug: 'triyuginarayan', title: 'Triyuginarayan Stories', category: 'Destination Weddings', location: 'Triyuginarayan & Guptkashi, Uttarakhand', cover: destination, coverAlt: 'Temporary mountain wedding placeholder',
+		slug: 'triyuginarayan', title: 'Triyuginarayan Stories', category: 'Destination Weddings', location: 'Triyuginarayan & Guptkashi, Uttarakhand', cover: triyugiWide, coverAlt: 'Wedding couple dancing with a Himalayan mountain backdrop',
 		description: 'A destination story centred on sacred rituals, expansive Himalayan scenery and moments shared with the people closest to you.',
-		gallery: [{image:destination,alt:'Temporary Himalayan landscape placeholder'}, {image:wedding,alt:'Temporary wedding ritual placeholder'}, {image:hero,alt:'Temporary destination portrait placeholder'}]
+		gallery: [{ image:triyugiWide, alt:'Wedding couple dancing outdoors' }, { image:triyugiCouple, alt:'Wedding couple at the temple' }, { image:triyugiPortrait, alt:'Wedding couple standing together at the temple' }]
 	},
 	{
-		slug: 'before-the-day', title: 'Before the Day', category: 'Pre-Wedding', location: 'Editorial outdoor portraiture', cover: preWedding, coverAlt: 'Temporary pre-wedding portrait placeholder',
+		slug: 'before-the-day', title: 'Before the Day', category: 'Pre-Wedding', location: 'Pre-wedding portraiture', cover: preWeddingOne, coverAlt: 'Couple during a pre-wedding photoshoot',
 		description: 'Relaxed, cinematic portraiture that celebrates connection and leaves room for the unexpected.',
-		gallery: [{image:preWedding,alt:'Temporary pre-wedding portrait placeholder'}, {image:destination,alt:'Temporary outdoor portrait placeholder'}, {image:drone,alt:'Temporary scenic portrait placeholder'}]
+		gallery: [{ image:preWeddingOne, alt:'Pre-wedding couple portrait' }, { image:preWeddingTwo, alt:'Pre-wedding couple moment' }]
 	},
 	{
-		slug: 'an-quiet-promise', title: 'A Quiet Promise', category: 'Engagements', location: 'A private celebration', cover: hero, coverAlt: 'Temporary engagement photography placeholder',
+		slug: 'a-quiet-promise', title: 'A Quiet Promise', category: 'Engagements', location: 'A private celebration', cover: engagementBride, coverAlt: 'Bride in a blue traditional outfit',
 		description: 'Natural, understated engagement imagery with an editorial sensibility and a focus on genuine emotion.',
-		gallery: [{image:hero,alt:'Temporary engagement couple placeholder'}, {image:preWedding,alt:'Temporary engagement portrait placeholder'}, {image:wedding,alt:'Temporary celebration detail placeholder'}]
+		gallery: [{ image:engagementBride, alt:'Engagement portrait of a bride' }, { image:weddingBride, alt:'Bride in traditional bridal jewellery' }, { image:weddingPortrait, alt:'Wedding couple portrait' }]
 	},
 	{
-		slug: 'from-above', title: 'From Above', category: 'Drone Shoots', location: 'Landscape and venue aerials', cover: drone, coverAlt: 'Temporary aerial landscape placeholder',
+		slug: 'from-above', title: 'From Above', category: 'Drone Shoots', location: 'Landscape and venue aerials', cover: destinationMountains, coverAlt: 'Mountain destination wedding setting',
 		description: 'Wide, atmospheric perspectives that reveal scale, setting and the beautiful relationship between a moment and its surroundings.',
-		gallery: [{image:drone,alt:'Temporary aerial landscape placeholder'}, {image:destination,alt:'Temporary aerial venue placeholder'}, {image:event,alt:'Temporary aerial gathering placeholder'}]
+		gallery: [{ image:destinationMountains, alt:'Himalayan landscape with wedding couple' }, { image:destinationCouple, alt:'Destination wedding couple in the mountains' }, { image:triyugiWide, alt:'Wide temple destination wedding portrait' }]
 	},
 	{
-		slug: 'after-dark', title: 'After Dark', category: 'Events', location: 'Celebration photography', cover: event, coverAlt: 'Temporary event photography placeholder',
+		slug: 'after-dark', title: 'After Dark', category: 'Events', location: 'Celebration photography', cover: weddingPortrait, coverAlt: 'Wedding couple sharing an intimate moment',
 		description: 'A candid record of gatherings, movement and atmosphere, photographed with attention to energy and detail.',
-		gallery: [{image:event,alt:'Temporary live event placeholder'}, {image:wedding,alt:'Temporary celebration placeholder'}, {image:hero,alt:'Temporary reception placeholder'}]
+		gallery: [{ image:weddingPortrait, alt:'Wedding couple in celebration' }, { image:weddingBride, alt:'Bride portrait during the wedding' }, { image:triyugiCouple, alt:'Wedding couple at the temple' }]
 	}
 ];

@@ -61,6 +61,26 @@ a { color: inherit; }
 .text-link::after { content: "↗"; font-size: 1rem; transition: transform 180ms ease; }
 .text-link:hover::after { transform: translate(3px, -3px); }
 
+/* Refined image corners across portfolio and gallery layouts */
+.service-card,
+.service-card img,
+.portfolio-grid img,
+.film-card,
+.film-card img,
+.image-button,
+.image-button img,
+.album-gallery figure,
+.album-gallery img,
+.related-grid img,
+.service-gallery figure,
+.service-gallery img,
+.destination-gallery figure,
+.destination-gallery img,
+.row-image,
+.row-image img {
+	border-radius: 10px;
+}
+
 @media (max-width: 760px) {
 	.container { width: min(100% - 36px, 1280px); }
 }
