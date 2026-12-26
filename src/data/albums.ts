@@ -1,14 +1,14 @@
 import type { ImageMetadata } from 'astro';
-import weddingPortrait from '../assets/images/actual-wedding-portrait.jpg';
-import weddingBride from '../assets/images/actual-wedding-bride.jpg';
-import destinationCouple from '../assets/images/actual-destination-couple.jpg';
-import destinationMountains from '../assets/images/actual-destination-mountains.jpg';
-import triyugiCouple from '../assets/images/actual-triyugi-couple.jpg';
-import triyugiPortrait from '../assets/images/actual-triyugi-portrait.jpg';
-import triyugiWide from '../assets/images/actual-triyugi-wide.jpg';
-import engagementBride from '../assets/images/actual-engagement-bride.jpg';
-import preWeddingOne from '../assets/images/prewedding-1.JPG';
-import preWeddingTwo from '../assets/images/prewedding-2.JPG';
+import weddingPortrait from '../assets/images/actual-wedding-portrait.webp';
+import weddingBride from '../assets/images/actual-wedding-bride.webp';
+import destinationCouple from '../assets/images/actual-destination-couple.webp';
+import destinationMountains from '../assets/images/actual-destination-mountains.webp';
+import triyugiCouple from '../assets/images/actual-triyugi-couple.webp';
+import triyugiPortrait from '../assets/images/actual-triyugi-portrait.webp';
+import triyugiWide from '../assets/images/actual-triyugi-wide.webp';
+import engagementBride from '../assets/images/actual-engagement-bride.webp';
+import preWeddingOne from '../assets/images/prewedding-1.webp';
+import preWeddingTwo from '../assets/images/prewedding-2.webp';
 
 export const categories = ['All', 'Weddings', 'Destination Weddings', 'Pre-Wedding', 'Engagements', 'Drone Shoots', 'Events'] as const;
 export type AlbumCategory = Exclude<(typeof categories)[number], 'All'>;

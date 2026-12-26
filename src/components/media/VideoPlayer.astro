@@ -39,6 +39,11 @@ const { title, thumbnail, thumbnailAlt, provider = 'native', source, caption } =
 		const video = player.querySelector<HTMLVideoElement>('.video-element');
 		const embed = player.querySelector<HTMLElement>('.video-embed');
 
+		const provider = player.dataset.provider;
+		if (provider === 'image' && button) {
+			button.hidden = true;
+		}
+
 		button?.addEventListener('click', () => {
 			const source = player.dataset.source;
 			const provider = player.dataset.provider;
@@ -62,6 +67,14 @@ const { title, thumbnail, thumbnailAlt, provider = 'native', source, caption } =
 				if (embed) {
 					embed.hidden = false;
 					embed.innerHTML = `<iframe title="Video player" src="${source}" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+				}
+				return;
+			}
+
+			if (provider === 'google-drive') {
+				if (embed) {
+					embed.hidden = false;
+					embed.innerHTML = `<iframe title="Video player" src="${source}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
 				}
 				return;
 			}
