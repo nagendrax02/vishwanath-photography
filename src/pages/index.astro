@@ -82,7 +82,7 @@ const phoneUrl = getPhoneUrl();
 			<div class="portfolio-grid">
 				{portfolio.map((item, index) => (
 					<figure class={item.className}>
-						<Image src={item.image} widths={[600, 900, 1400]} sizes="(max-width: 760px) 100vw, 50vw" alt={item.alt} />
+						<Image src={item.image} widths={[600, 900, 1400]} sizes="(max-width: 760px) 100vw, 50vw" alt={item.alt} loading="lazy" decoding="async" />
 						<figcaption><span>0{index + 1}</span><span>Featured frame</span></figcaption>
 					</figure>
 				))}

@@ -17,10 +17,6 @@ const {
 	image,
 } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, siteConfig.url);
-const pathname = Astro.url.pathname;
-const normalizedPathname = pathname === '/' ? '/' : pathname.replace(/\/+$/, '');
-const darkHeroRoutes = normalizedPathname === '/' || normalizedPathname.startsWith('/portfolio/') || (normalizedPathname.startsWith('/services/') && normalizedPathname !== '/services') || normalizedPathname === '/triyuginarayan-weddings';
-const headerTheme = 'light';
 const businessSchema = {
 	'@context': 'https://schema.org',
 	'@type': 'ProfessionalService',
@@ -58,7 +54,7 @@ const businessSchema = {
 		<script type="application/ld+json" set:html={JSON.stringify(businessSchema)} />
 	</head>
 	<body id="top">
-		<Header theme={headerTheme} />
+		<Header />
 		<main><slot /></main>
 		<Footer />
 	</body>
