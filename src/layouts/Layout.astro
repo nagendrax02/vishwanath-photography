@@ -18,7 +18,8 @@ const {
 } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, siteConfig.url);
 const pathname = Astro.url.pathname;
-const darkHeroRoutes = pathname === '/' || pathname.startsWith('/portfolio/') || pathname.startsWith('/services/') || pathname === '/triyuginarayan-weddings';
+const normalizedPathname = pathname === '/' ? '/' : pathname.replace(/\/+$/, '');
+const darkHeroRoutes = normalizedPathname === '/' || normalizedPathname.startsWith('/portfolio/') || (normalizedPathname.startsWith('/services/') && normalizedPathname !== '/services') || normalizedPathname === '/triyuginarayan-weddings';
 const headerTheme = darkHeroRoutes ? 'light' : 'dark';
 const businessSchema = {
 	'@context': 'https://schema.org',
